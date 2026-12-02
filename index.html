@@ -83,6 +83,17 @@ nav .sp{flex:1}
 .cta h2{margin-bottom:14px}.cta p{max-width:34em;opacity:.85;margin:0 0 24px}
 html:root .cta .btn:not(.alt){background:var(--bg);color:var(--ink);border-color:var(--bg)}
 .cta .btn.alt{background:transparent;color:var(--bg)}
+button.btn{cursor:pointer;font-size:1rem}
+.mm{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.mm.on{grid-template-rows:1fr}
+.mm>div{overflow:hidden;min-height:0}
+.mp{margin-top:6px;padding:18px;border-radius:20px;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);background:color-mix(in srgb,var(--bg) 8%,transparent)}
+.mp small{display:block;font:600 .92rem/1.4 var(--d);opacity:.8;margin-bottom:14px}
+.mo{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:640px){.mo{grid-template-columns:repeat(2,1fr)}}
+.mo a,.mo button{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);background:transparent;color:var(--bg);font:700 .95rem var(--d);text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
+.mo a:hover,.mo button:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--bg) 14%,transparent)}
+.mo b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:800 .9rem var(--d)}
 footer{text-align:center;color:var(--mut);font:500 .9rem var(--d);padding-bottom:40px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.greet span{opacity:1;transform:none}.about{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
@@ -175,7 +186,7 @@ footer{text-align:center;color:var(--mut);font:500 .9rem var(--d);padding-bottom
 
 <section id="contact"><div class="cta"><h2>I would love to be interviewed.</h2>
 <p>If you’d like to know more about my work, or want to see how I think through a problem, I’d be glad to talk.</p>
-<a class="btn" href="mailto:warishaf981@gmail.com">Email me</a><a class="btn alt" href="tel:+917617559660">Call +91 76175 59660</a></div></section>
+<button type="button" class="btn" id="em" aria-expanded="false" aria-controls="mm">Email me</button><a class="btn alt" href="tel:+917617559660" target="_blank" rel="noopener">Call +91 76175 59660</a><div class="mm" id="mm"><div><div class="mp"><small>Choose where to write from. It opens with a ready-made message to warishaf981@gmail.com.</small><div class="mo"><a target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=warishaf981@gmail.com&su=Interview%20opportunity"><b>G</b>Gmail</a><a target="_blank" rel="noopener" href="https://outlook.live.com/mail/0/deeplink/compose?to=warishaf981@gmail.com&subject=Interview%20opportunity"><b>O</b>Outlook</a><a target="_blank" rel="noopener" href="mailto:warishaf981@gmail.com?subject=Interview%20opportunity"><b>@</b>Mail app</a><button type="button" id="cp"><b><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4.5" y="4.5" width="8" height="8" rx="2"/><path d="M9.5 2.5h-5a2 2 0 0 0-2 2v5"/></svg></b><span>Copy address</span></button></div></div></div></div></div></section>
 </main>
 <footer>Warisha Fatima · Aligarh, Uttar Pradesh</footer>
 
@@ -193,6 +204,9 @@ tabs.forEach(function(b){b.addEventListener('click',function(){tabs.forEach(func
 document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.t)})})});
 var r=document.documentElement,th=document.getElementById('th');
 th.addEventListener('click',function(){var d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark'});
+var em=document.getElementById('em'),mm=document.getElementById('mm'),cp=document.getElementById('cp');
+em.addEventListener('click',function(){var o=mm.classList.toggle('on');em.setAttribute('aria-expanded',o)});
+cp.addEventListener('click',function(){var sp=cp.querySelector('span');try{navigator.clipboard.writeText('warishaf981@gmail.com').then(function(){sp.textContent='Copied!';setTimeout(function(){sp.textContent='Copy address'},2500)},function(){})}catch(e){}});
 })();
 </script>
 </body>

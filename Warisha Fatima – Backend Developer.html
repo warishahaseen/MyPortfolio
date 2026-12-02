@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Warisha Fatima – Backend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f7;--card:#fff;--ink:#101828;--mut:#4a5568;--line:#d5dce8;--acc:#3b4bdc;--acc2:#e08a12;--acc3:#12806a;--soft:#e3e8f6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--d:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--s:"Newsreader",Georgia,"Times New Roman",serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--card:#171f35;--ink:#eef1fa;--mut:#a7b0c6;--line:#2a3452;--acc:#8e9bff;--acc2:#f5b043;--acc3:#4fd1b5;--soft:#1e2847;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1424;--card:#171f35;--ink:#eef1fa;--mut:#a7b0c6;--line:#2a3452;--acc:#8e9bff;--acc2:#f5b043;--acc3:#4fd1b5;--soft:#1e2847;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.08rem/1.65 var(--s)}
+h1,h2,h3{font-family:var(--d);line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+section{padding:84px 0 0}
+h2{font-size:clamp(1.9rem,4.5vw,2.9rem);font-weight:800;margin-bottom:26px;letter-spacing:-.02em}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:18px;align-items:center;height:54px;font:600 .92rem var(--d)}
+nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
+nav .sp{flex:1}
+.nl{display:none}@media(min-width:760px){.nl{display:inline}}
+#th{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;font:600 .85rem var(--d);cursor:pointer}
+.hero{min-height:calc(100svh - 54px);display:flex;align-items:center;position:relative;overflow:hidden;padding:60px 0}
+.hero svg.route{position:absolute;right:-4%;top:6%;width:62%;max-width:700px;opacity:.55;pointer-events:none}
+.hero .wrap{position:relative}
+.greet{font:800 clamp(2.2rem,6.4vw,4.6rem)/1.05 var(--d);letter-spacing:-.03em;max-width:15em}
+.greet span{display:inline-block;opacity:0;transform:translateY(14px);animation:up .6s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.hero p{max-width:34em;color:var(--mut);margin:22px 0 28px;font-size:1.2rem}
+.hero .who{font:700 1.05rem var(--d);color:var(--acc);margin:0 0 14px}
+.btn{display:inline-block;font:700 1rem var(--d);padding:13px 24px;border-radius:12px;text-decoration:none;border:2px solid var(--acc);background:var(--acc);color:#fff;margin:0 10px 10px 0;transition:transform .15s}
+.btn.alt{background:transparent;color:var(--acc)}
+.btn:hover{transform:translateY(-2px)}
+:root[data-theme="dark"] .btn:not(.alt){color:#0e1424}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.alt){color:#0e1424}}
+.about{display:grid;gap:30px;max-width:760px;opacity:0;transform:translateX(-70px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.about.in{opacity:1;transform:none}
+.about p{margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--soft);border-radius:99px;padding:4px 14px;font:600 .88rem var(--d)}
+.sk{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sk div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;transition:transform .2s,border-color .2s;min-width:0}
+.sk div:hover{transform:translateY(-4px);border-color:var(--acc)}
+.sk b{display:block;font:700 1.05rem var(--d);margin-bottom:4px}
+.sk small{color:var(--mut);font-size:.9rem;line-height:1.4;display:block}
+.sk i{display:block;width:26px;height:4px;border-radius:4px;background:var(--acc);margin-bottom:12px}
+.sk div:nth-child(3n+2) i{background:var(--acc2)}.sk div:nth-child(3n) i{background:var(--acc3)}
+@media(max-width:560px){.sk{gap:8px}.sk div{padding:12px 10px}.sk b{font-size:.88rem}.sk small{font-size:.76rem}}
+.now{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 18px;font:700 1rem var(--d);margin-bottom:24px}
+.now::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc3);box-shadow:0 0 0 0 var(--acc3);animation:pl 2s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 9px transparent}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{font:700 .98rem var(--d);padding:10px 20px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel{display:none;grid-gap:22px;grid-template-columns:1fr}
+.panel.on{display:grid}
+@media(min-width:860px){.panel.on{grid-template-columns:5fr 6fr;align-items:start}}
+.art{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;position:sticky;top:70px}
+.art svg{width:100%;height:auto;display:block}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 8px;margin-bottom:16px}
+.proj h3{font-size:1.3rem}
+.proj .d{font:600 .88rem var(--d);color:var(--mut);margin:2px 0 10px}
+.proj ul{padding-left:20px;margin:0 0 14px}.proj li{margin-bottom:6px}
+.why details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;padding:0 20px}
+.why summary{cursor:pointer;font:700 1.15rem var(--d);padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.why summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--acc);transition:transform .2s}
+.why details[open] summary::after{transform:rotate(45deg)}
+.why details p{margin:0 0 18px;color:var(--mut)}
+.edu{display:flex;gap:30px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+.edu .g{font:800 clamp(3.4rem,10vw,5.4rem)/1 var(--d);color:var(--acc);letter-spacing:-.04em}
+.edu small{display:block;font:600 .9rem var(--d);color:var(--mut)}
+.edu h3{font-size:1.4rem;margin-bottom:6px}
+.edu p{margin:0;color:var(--mut)}
+.cta{background:var(--ink);color:var(--bg);border-radius:26px;padding:clamp(28px,6vw,60px);margin-bottom:60px}
+.cta h2{margin-bottom:14px}.cta p{max-width:34em;opacity:.85;margin:0 0 24px}
+html:root .cta .btn:not(.alt){background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.cta .btn.alt{background:transparent;color:var(--bg)}
+footer{text-align:center;color:var(--mut);font:500 .9rem var(--d);padding-bottom:40px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.greet span{opacity:1;transform:none}.about{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b style="font-family:var(--d)">Warisha Fatima</b><span class="sp"></span><a class="nl" href="#about">About</a><a class="nl" href="#skills">Skills</a><a class="nl" href="#work">Experience</a><a class="nl" href="#why">Why me</a><a href="#contact">Contact</a><button id="th" type="button" aria-label="Switch theme">Theme</button></div></nav>
+
+<header class="hero">
+<svg class="route" viewBox="0 0 600 360" fill="none" aria-hidden="true"><path id="rp" d="M20 300C120 300 120 160 230 170S340 300 420 220 520 60 580 70" stroke="var(--acc)" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round"/><circle cx="20" cy="300" r="9" fill="var(--acc2)"/><circle cx="230" cy="170" r="9" fill="var(--acc3)"/><circle cx="420" cy="220" r="9" fill="var(--acc2)"/><circle cx="580" cy="70" r="12" fill="var(--acc)"/><circle r="8" fill="var(--ink)"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#rp"/></animateMotion></circle></svg>
+<div class="wrap">
+<p class="who">Warisha Fatima, Backend Developer</p>
+<h1 class="greet" id="gr">Thank you for taking the time to look at my work.</h1>
+<p>I build the APIs and admin tools behind logistics and fintech platforms. Take a look around, and if something fits, I’d love to talk.</p>
+<a class="btn" href="#work">See my projects</a><a class="btn alt" href="#contact">Interview me</a>
+</div>
+</header>
+
+<main class="wrap">
+<section id="about"><div class="about" id="ab">
+<div><h2>About Warisha Fatima</h2>
+<p>I’m a Backend Developer with nearly two years of experience building production REST APIs with NestJS, Express, TypeScript and PostgreSQL for logistics and fintech platforms.</p>
+<p>I’ve built role-scoped APIs, a bidding module and a wallet ledger system, with solid grounding in authentication, authorization and database design. I’m also comfortable on the frontend: I built an admin dashboard end to end with React, Refine and MUI.</p>
+<p>I work well with frontend and mobile teams, and I like owning a feature from the database to the screen.</p></div>
+<div class="chips"><span>Aligarh, India</span><span>MCA, 9.19 CGPA</span><span>NestJS and Express</span><span>PostgreSQL</span><span>React and Refine</span></div>
+</div></section>
+
+<section id="skills"><h2>Technical skills</h2>
+<div class="sk">
+<div><i></i><b>Node.js</b><small>Production REST APIs for logistics</small></div>
+<div><i></i><b>NestJS</b><small>Wallet ledger and fintech APIs</small></div>
+<div><i></i><b>Express.js</b><small>Bidding and role-scoped endpoints</small></div>
+<div><i></i><b>TypeScript</b><small>Used across backend and frontend</small></div>
+<div><i></i><b>PostgreSQL</b><small>Queries, pagination, filtering, sorting</small></div>
+<div><i></i><b>Auth and JWT</b><small>Authentication and role-based access</small></div>
+<div><i></i><b>React and Refine</b><small>Admin dashboard built end to end</small></div>
+<div><i></i><b>MUI and Tailwind</b><small>Responsive, reusable UI components</small></div>
+<div><i></i><b>Git, Postman, AI tools</b><small>Claude and GitHub Copilot in my workflow</small></div>
+</div></section>
+
+<section id="work"><h2>Professional experience</h2>
+<div class="now">Currently working at Sofyrus Technologies · Feb 2025 – Present</div>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-t="lg">Logistics</button>
+<button role="tab" aria-selected="false" data-t="fn">Fintech</button>
+<button role="tab" aria-selected="false" data-t="ot">Other projects</button></div>
+
+<div class="panel on" id="lg" role="tabpanel">
+<div class="art"><svg viewBox="0 0 360 260" role="img" aria-label="Illustration of a delivery route with bids"><rect width="360" height="260" rx="14" fill="var(--soft)"/><path d="M30 210C90 210 90 110 160 120S250 200 320 60" stroke="var(--acc)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/><circle cx="30" cy="210" r="8" fill="var(--acc2)"/><circle cx="160" cy="120" r="8" fill="var(--acc3)"/><circle cx="320" cy="60" r="10" fill="var(--acc)"/><rect x="18" y="226" width="64" height="20" rx="6" fill="var(--card)"/><rect x="26" y="233" width="48" height="5" rx="2" fill="var(--line)"/><rect x="124" y="136" width="76" height="52" rx="8" fill="var(--card)"/><rect x="132" y="146" width="40" height="6" rx="3" fill="var(--ink)"/><rect x="132" y="160" width="58" height="5" rx="2" fill="var(--line)"/><rect x="132" y="172" width="32" height="8" rx="4" fill="var(--acc3)"/><rect x="236" y="72" width="100" height="40" rx="8" fill="var(--card)"/><rect x="246" y="82" width="52" height="6" rx="3" fill="var(--ink)"/><rect x="246" y="96" width="76" height="5" rx="2" fill="var(--line)"/><rect x="24" y="24" width="120" height="34" rx="8" fill="var(--card)"/><rect x="34" y="34" width="60" height="6" rx="3" fill="var(--acc)"/><rect x="34" y="46" width="90" height="5" rx="2" fill="var(--line)"/></svg></div>
+<div>
+<div class="proj"><h3>Markaby</h3><div class="d">Jul 2026 – Nov 2026 · Logistics platform</div><ul>
+<li>Worked full stack using Express.js, TypeScript and PostgreSQL in a monorepo, building REST APIs and the frontend features that consumed them.</li>
+<li>Implemented authentication, authorization, validation and error handling, with role-scoped endpoints supporting pagination, filtering and sorting.</li>
+<li>Designed and optimized PostgreSQL queries and database operations, and collaborated with the team on API integration.</li></ul></div>
+<div class="proj"><h3>Naql Logistics</h3><div class="d">May 2026 – Jul 2026 · Production logistics platform</div><ul>
+<li>Built and maintained REST APIs with Express.js, TypeScript and PostgreSQL in a monorepo shared by backend, web and mobile apps.</li>
+<li>Developed the bidding module APIs: bid creation, paginated bid history with shaped responses, and status management.</li>
+<li>Implemented role-scoped endpoints with authentication, authorization, validation, error handling, pagination, filtering and sorting.</li>
+<li>Optimized PostgreSQL queries, resolved production issues, and worked with frontend and mobile teams on API integration.</li></ul></div>
+</div></div>
+
+<div class="panel" id="fn" role="tabpanel">
+<div class="art"><svg viewBox="0 0 360 260" role="img" aria-label="Illustration of a wallet dashboard with a chart"><rect width="360" height="260" rx="14" fill="var(--soft)"/><rect x="20" y="20" width="320" height="64" rx="10" fill="var(--card)"/><rect x="34" y="34" width="70" height="7" rx="3" fill="var(--line)"/><rect x="34" y="50" width="120" height="14" rx="4" fill="var(--ink)"/><rect x="270" y="38" width="52" height="26" rx="13" fill="var(--acc3)"/><rect x="20" y="98" width="190" height="142" rx="10" fill="var(--card)"/><rect x="38" y="190" width="22" height="34" rx="4" fill="var(--acc)"/><rect x="70" y="160" width="22" height="64" rx="4" fill="var(--acc)"/><rect x="102" y="176" width="22" height="48" rx="4" fill="var(--acc3)"/><rect x="134" y="130" width="22" height="94" rx="4" fill="var(--acc)"/><rect x="166" y="148" width="22" height="76" rx="4" fill="var(--acc2)"/><rect x="222" y="98" width="118" height="142" rx="10" fill="var(--card)"/><g fill="var(--line)"><rect x="234" y="114" width="94" height="6" rx="3"/><rect x="234" y="134" width="70" height="6" rx="3"/><rect x="234" y="154" width="94" height="6" rx="3"/><rect x="234" y="174" width="60" height="6" rx="3"/><rect x="234" y="194" width="86" height="6" rx="3"/></g></svg></div>
+<div><div class="proj"><h3>ThankioPay</h3><div class="d">Jul 2025 – May 2026 · Fintech tipping platform and admin panel</div><ul>
+<li>Designed and implemented a wallet ledger system with senior developers: accurate transaction tracking, balance management and a scalable architecture.</li>
+<li>Contributed to backend development with NestJS and TypeScript, including API design and implementation.</li>
+<li>Sole developer of the admin dashboard frontend (React, Refine, MUI, Tailwind CSS): user management, menu management, tipping analytics, real-time charts, role-based views and audit logs.</li>
+<li>Resolved cross-layer issues, handled edge cases and improved data flow and system reliability.</li></ul></div></div></div>
+
+<div class="panel" id="ot" role="tabpanel">
+<div class="art"><svg viewBox="0 0 360 260" role="img" aria-label="Illustration of connected modules"><rect width="360" height="260" rx="14" fill="var(--soft)"/><path d="M110 90L180 140M250 90L180 140M180 140V210" stroke="var(--line)" stroke-width="3"/><rect x="60" y="56" width="100" height="56" rx="10" fill="var(--card)"/><rect x="200" y="56" width="100" height="56" rx="10" fill="var(--card)"/><rect x="130" y="112" width="100" height="56" rx="10" fill="var(--acc)"/><rect x="130" y="196" width="100" height="40" rx="10" fill="var(--card)"/><g fill="var(--ink)"><rect x="72" y="70" width="44" height="6" rx="3"/><rect x="212" y="70" width="44" height="6" rx="3"/><rect x="142" y="128" width="44" height="6" rx="3" fill="#fff"/><rect x="142" y="208" width="44" height="6" rx="3"/></g></svg></div>
+<div>
+<div class="proj"><h3>Student Management System</h3><div class="d">Feb 2025 – Apr 2025 · Backend internship</div><ul><li>Developed REST APIs for a student management system using NestJS and TypeScript.</li></ul></div>
+<div class="proj"><h3>Outsourcing Management System</h3><div class="d">Apr 2025 – May 2025 · NestJS</div><ul><li>Fixed backend bugs and optimized APIs to improve performance and reliability.</li></ul></div>
+<div class="proj"><h3>Cake Configurator</h3><div class="d">May 2025 – Jun 2025 · MedusaJS</div><ul><li>Built APIs for a cake customization platform, with cross-module relationships, custom routes and validators for data integrity and scalability.</li></ul></div>
+<div class="proj"><h3>Murshedd</h3><div class="d">Jun 2025 – Jul 2025 · Chrome extension, vanilla JavaScript</div><ul><li>Fixed bugs in the extension.</li></ul></div>
+</div></div>
+</section>
+
+<section id="why" class="why"><h2>Why you should hire me</h2>
+<details open><summary>I take features from database to screen</summary><p>At ThankioPay I designed and built the entire admin dashboard frontend on my own, and also contributed to the NestJS backend behind it. You get one person who understands both sides of an API.</p></details>
+<details><summary>I’ve been trusted with money logic</summary><p>I helped design and implement a wallet ledger system where transaction tracking and balances have to be exactly right, working alongside senior developers.</p></details>
+<details><summary>I’ve worked on real, production platforms</summary><p>My work has gone into a production logistics platform (bidding, role-scoped APIs, pagination and filtering) and a fintech platform, so I’m used to real users, real data and production issues.</p></details>
+<details><summary>I learn new codebases quickly</summary><p>In under two years I’ve contributed to seven different projects across NestJS, Express, MedusaJS and vanilla JavaScript, and each time I became useful without a long ramp-up.</p></details>
+<details><summary>I have a strong foundation</summary><p>MCA with a 9.19 CGPA, and I use tools like Claude and GitHub Copilot to move faster while still understanding and owning the code I ship.</p></details>
+</section>
+
+<section id="edu"><h2>Education</h2>
+<div class="edu"><div class="g" id="cg" data-v="9.19">9.19<small>CGPA</small></div>
+<div><h3>Master of Computer Applications (MCA)</h3><p>Aligarh Muslim University, Aligarh · 2022</p><p>Thesis: Paper Submission System (PHP + MySQL)</p></div></div></section>
+
+<section id="contact"><div class="cta"><h2>I would love to be interviewed.</h2>
+<p>If you’d like to know more about my work, or want to see how I think through a problem, I’d be glad to talk.</p>
+<a class="btn" href="mailto:warishaf981@gmail.com">Email me</a><a class="btn alt" href="tel:+917617559660">Call +91 76175 59660</a></div></section>
+</main>
+<footer>Warisha Fatima · Aligarh, Uttar Pradesh</footer>
+
+<script>
+(function(){
+var g=document.getElementById('gr'),w=g.textContent.split(' ');g.textContent='';
+w.forEach(function(x,i){var s=document.createElement('span');s.textContent=x;s.style.animationDelay=(i*0.09)+'s';g.appendChild(s);g.appendChild(document.createTextNode(' '))});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');
+if(e.target.id==='cg'&&!e.target.dataset.d){e.target.dataset.d=1;var t=parseFloat(e.target.dataset.v),n=0,sm=e.target.querySelector('small');
+var iv=setInterval(function(){n+=t/40;if(n>=t){n=t;clearInterval(iv)}e.target.firstChild.nodeValue=n.toFixed(2)},25)}
+io.unobserve(e.target)}})},{threshold:.25});
+io.observe(document.getElementById('ab'));io.observe(document.getElementById('cg'));
+var tabs=document.querySelectorAll('.tabs button');
+tabs.forEach(function(b){b.addEventListener('click',function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===b)});
+document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.t)})})});
+var r=document.documentElement,th=document.getElementById('th');
+th.addEventListener('click',function(){var d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark'});
+})();
+</script>
+</body>
+</html>
